@@ -25,7 +25,7 @@ export async function POST(request: NextRequest) {
     }
 
     // Send email using Resend
-    const data = await resend.emails.send({
+    const result = await resend.emails.send({
       from: 'GT Site Solutions <onboarding@resend.dev>', // You'll change this to your domain
       to: process.env.CONTACT_EMAIL || 'your-email@example.com', // Your business email
       replyTo: email, // Customer's email for easy replies
@@ -83,6 +83,15 @@ export async function POST(request: NextRequest) {
         </html>
       `,
     });
+
+    // Resend can return an error object rather than throwing.
+    if (result.error || !result.data?.id) {
+      console.error('Contact email rejected by provider:', result.error?.name || 'missing message ID');
+      return NextResponse.json(
+        { error: 'Failed to send message. Please try again or call us.' },
+        { status: 502 }
+      );
+    }
 
     return NextResponse.json(
       {
