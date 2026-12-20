@@ -5,6 +5,7 @@ import { SanityLive } from '@/sanity/live'
 import { revalidateSyncTags } from '@/sanity/revalidateSyncTags'
 import '@/styles/tailwind.css'
 import type { Metadata } from 'next'
+import Script from 'next/script'
 
 export const metadata: Metadata = {
   metadataBase: new URL(site.url),
@@ -83,6 +84,28 @@ export default function RootLayout({
       </head>
       <body className="overflow-x-hidden text-gray-950 antialiased">
         <script type="application/ld+json" dangerouslySetInnerHTML={jsonLd(businessSchema)} />
+        {/* Only collect analytics on the public GT Site Solutions domain. */}
+        <Script id="gt-site-google-analytics" strategy="afterInteractive">
+          {`
+            (function () {
+              var host = window.location.hostname;
+              if (host !== 'www.gtsitesolutions.com' && host !== 'gtsitesolutions.com') return;
+              if (window.location.pathname.startsWith('/studio')) return;
+              var measurementId = 'G-YHP1NTFSB6';
+              window.dataLayer = window.dataLayer || [];
+              window.gtag = function () { window.dataLayer.push(arguments); };
+              window.gtag('js', new Date());
+              window.gtag('config', measurementId, {
+                allow_google_signals: false,
+                allow_ad_personalization_signals: false
+              });
+              var tag = document.createElement('script');
+              tag.async = true;
+              tag.src = 'https://www.googletagmanager.com/gtag/js?id=' + measurementId;
+              document.head.appendChild(tag);
+            })();
+          `}
+        </Script>
         <Navbar />
         {children}
         <SanityLive revalidateSyncTags={revalidateSyncTags} />
