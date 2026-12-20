@@ -5,7 +5,7 @@ import type { Metadata } from 'next'
 import Link from 'next/link'
 
 export const metadata: Metadata = {
-  title: 'Exterior Cleaning Services in Austin, TX',
+  title: 'Construction Cleaning & Site Services in Austin, TX',
   description: `Pressure washing, post-construction cleaning, window cleaning, parking lot striping, gutter cleaning, site cleanup and graffiti removal in Austin, TX. Call ${site.phone}.`,
   alternates: { canonical: '/services' },
 }
@@ -17,12 +17,14 @@ export default function ServicesPage() {
         <div className="absolute top-0 left-0 h-full w-[3px] bg-[#3b82f6]" />
         <div className="mx-auto max-w-7xl px-6 lg:px-20">
           <h1 className="font-display max-w-4xl text-[clamp(38px,10vw,52px)] font-bold uppercase leading-[0.95] tracking-tight text-white lg:text-[72px]">
-            Exterior Cleaning Services in Austin, TX
+            Construction Cleaning &amp; Site Services in Austin, TX
           </h1>
           <p className="font-sans mt-6 max-w-2xl text-[17px] leading-relaxed text-white/70">
-            GT Site Solutions works with contractors, property managers and
-            homeowners across Austin and the surrounding area. Pick a service to
-            see what is included, recent jobs and common questions.
+            GT Site Solutions helps general contractors, builders and property
+            managers coordinate construction cleaning, exterior washing,
+            window cleaning and parking lot striping across the Austin area.
+            Residential exterior cleaning is also available. Explore each
+            service for scopes, project examples and quote information.
           </p>
         </div>
       </section>

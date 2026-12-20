@@ -42,11 +42,11 @@ export async function generateMetadata({
 const steps = [
   {
     title: 'Tell us about the job',
-    body: `Call ${site.phone} or send the quote form with the property and the service you need.`,
+    body: `Call ${site.phone} or send the quote form with your project location, scope and target completion date.`,
   },
   {
     title: 'Get your quote',
-    body: 'We get back to you with a quote within 24 hours. No obligation.',
+    body: 'We review the scope, access requirements and schedule, then prepare a quote. No obligation.',
   },
   {
     title: 'We do the work',
@@ -83,7 +83,7 @@ export default async function ServicePage({
       {
         '@type': 'Service',
         '@id': `${url}#service`,
-        name: service.name,
+        name: service.h1,
         serviceType: service.name,
         description: service.description,
         url,
@@ -193,7 +193,7 @@ export default async function ServicePage({
           <aside className="h-fit bg-[#0f0f0f] p-8 lg:sticky lg:top-28">
             <h2 className="font-display mb-3 text-[24px] font-bold uppercase text-white">Get a free quote</h2>
             <p className="font-sans mb-6 text-[14px] leading-relaxed text-white/55">
-              We respond within 24 hours. Licensed and insured.
+              Share your scope, site location, access requirements and target completion date.
             </p>
             <a href={site.phoneHref} className="font-display block text-[26px] font-bold text-[#3b82f6] hover:opacity-80">
               {site.phone}
@@ -295,7 +295,7 @@ export default async function ServicePage({
       <section className="bg-white py-16 lg:py-20">
         <div className="mx-auto max-w-7xl px-6 lg:px-20">
           <h2 className="font-display mb-8 text-[32px] font-bold uppercase leading-none text-[#0f0f0f] lg:text-[40px]">
-            Other services
+            Combine services for your project
           </h2>
           <ul className="grid gap-[2px] border-2 border-[#d6d3cd] bg-[#d6d3cd] sm:grid-cols-2 lg:grid-cols-3">
             {otherServices.map((s) => (

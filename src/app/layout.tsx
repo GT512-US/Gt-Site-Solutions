@@ -11,7 +11,7 @@ export const metadata: Metadata = {
   metadataBase: new URL(site.url),
   title: {
     template: '%s | GT Site Solutions',
-    default: 'GT Site Solutions | Exterior Cleaning in Austin, TX',
+    default: 'GT Site Solutions | Commercial Cleaning & Site Services in Austin, TX',
   },
 }
 
@@ -21,17 +21,12 @@ const businessSchema = {
   '@type': 'HomeAndConstructionBusiness',
   '@id': `${site.url}/#business`,
   name: site.name,
+  description: 'Post-construction cleaning, commercial pressure washing, window cleaning and parking lot striping for contractors and property managers in the Austin area.',
   url: site.url,
   logo: `${site.url}/logo.png`,
   image: `${site.url}/before-after/CorprateOffice.jpeg`,
   telephone: site.phoneE164,
   email: site.email,
-  address: {
-    '@type': 'PostalAddress',
-    addressLocality: 'Austin',
-    addressRegion: 'TX',
-    addressCountry: 'US',
-  },
   areaServed: site.serviceAreas.map((name) => ({ '@type': 'City', name: `${name}, TX` })),
   openingHoursSpecification: [
     {
@@ -49,10 +44,10 @@ const businessSchema = {
   ],
   hasOfferCatalog: {
     '@type': 'OfferCatalog',
-    name: 'Exterior cleaning services',
+    name: 'Construction cleaning and site services',
     itemListElement: services.map((s) => ({
       '@type': 'Offer',
-      itemOffered: { '@type': 'Service', name: s.name, url: `${site.url}/services/${s.slug}` },
+      itemOffered: { '@id': `${site.url}/services/${s.slug}#service`, '@type': 'Service', name: s.name, url: `${site.url}/services/${s.slug}` },
     })),
   },
 }

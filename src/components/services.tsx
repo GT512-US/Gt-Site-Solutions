@@ -3,9 +3,9 @@ import Link from 'next/link'
 
 const nonFeatured = [
   {
-    title: 'Construction Cleans',
+    title: 'Construction Cleaning',
     slug: 'post-construction-cleaning',
-    description: 'Complete construction cleaning services from rough to final',
+    description: 'Rough, final and touch-up cleaning for commercial construction turnover',
     bullets: ['Rough clean during construction', 'Final detailed cleaning for handover', 'Job trailer cleans', 'Debris removal'],
     shortDesc: 'Rough to final clean for job sites',
     icon: Briefcase,
@@ -13,15 +13,15 @@ const nonFeatured = [
   {
     title: 'Window Cleaning',
     slug: 'window-cleaning',
-    description: 'Crystal clear windows inside and out',
+    description: 'Commercial and post-construction glass cleaning',
     bullets: ['Interior window cleaning', 'Exterior window washing', 'Hardwater removal', 'Screen cleaning & frames'],
     shortDesc: 'Crystal clear, inside and out',
     icon: Grid3X3,
   },
   {
-    title: 'Parking Services',
+    title: 'Parking Lot Striping',
     slug: 'parking-lot-striping',
-    description: 'Complete parking lot maintenance solutions',
+    description: 'New parking lot layouts and restriping for commercial properties',
     bullets: ['Parking lot striping', 'Curb stop installation', 'Signage installation', 'ADA compliance marking'],
     shortDesc: 'Striping, curb stops & ADA',
     icon: MapPin,
@@ -82,7 +82,7 @@ export function Services() {
             Our{' '}<br />Services
           </h2>
           <p className="font-sans mt-3 max-w-xl text-[15px] leading-relaxed text-[#666]">
-            Licensed, insured, and committed to excellence across every job site in Austin and surrounding areas.
+            Commercial construction and property maintenance services across Austin, Cedar Park, Leander, Round Rock and surrounding communities.
           </p>
         </div>
 
@@ -100,7 +100,7 @@ export function Services() {
                 <Link href="/services/pressure-washing" className="hover:text-white">Pressure Washing</Link>
               </h3>
               <p className="font-sans text-[13px] leading-relaxed text-white/55">
-                Pressure washing and softwashing for all exterior surfaces
+                Commercial pressure washing and soft washing for buildings, concrete and parking garages
               </p>
               <ul className="flex flex-col gap-1.5">
                 {['Building exteriors & facades', 'Houses, roofs & driveways', 'Parking garages & structures', 'Surface stain removal'].map((b) => (
@@ -131,7 +131,7 @@ export function Services() {
             <div className="flex flex-col gap-4 bg-[#0f0f0f] p-5">
               <p className="font-display text-[28px] font-bold uppercase text-[#3b82f6]">Pressure Washing</p>
               <p className="font-sans text-[13px] leading-relaxed text-white/55">
-                Pressure washing and softwashing for all exterior surfaces — buildings, roofs, driveways, and more.
+                Commercial pressure washing and soft washing for buildings, concrete and parking garages.
               </p>
               <div className="flex flex-wrap gap-2">
                 {['Building exteriors', 'Roofs & driveways', 'Stain removal'].map((tag) => (
@@ -152,7 +152,7 @@ export function Services() {
               <p className="font-display text-[15px] font-bold uppercase leading-tight text-white">{s.title}</p>
               <p className="font-sans text-[11px] leading-relaxed text-white/45">{s.shortDesc}</p>
               <Link href={`/services/${s.slug}`} className="font-sans mt-auto text-[12px] font-bold text-[#3b82f6] underline decoration-[#3b82f6] underline-offset-2 hover:opacity-70">
-                Details
+                More about {s.title.toLowerCase()}
               </Link>
             </div>
           ))}

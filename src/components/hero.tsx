@@ -40,31 +40,32 @@ export function Hero() {
           </div>
 
           {/* Headline — the page's one load animation */}
-          <h1 className="hero-reveal font-display mb-6 flex flex-col text-[clamp(44px,14.5vw,60px)] font-bold uppercase leading-[0.9] tracking-tight lg:text-[82px]">
-            <span className="text-white">Professional</span>
-            <span className="text-[#3b82f6]">Exterior</span>
-            <span className="text-[#3b82f6]">Cleaning</span>
+          <h1 className="hero-reveal font-display mb-6 flex flex-col text-[clamp(36px,10.5vw,60px)] font-bold uppercase leading-[0.9] tracking-tight lg:text-[76px]">
+            <span className="text-white">Commercial</span>
+            <span className="text-[#3b82f6]">Cleaning &amp;</span>
+            <span className="text-[#3b82f6]">Site Services</span>
             <span className="font-sans mt-4 text-[20px] font-semibold normal-case tracking-normal text-white lg:text-[24px]">
               in Austin, TX
             </span>
           </h1>
 
           <p className="font-sans mb-6 text-[17px] font-medium text-white/80 lg:text-[18px]">
-            We bring solutions to your residential and commercial properties.
+            Construction turnover and property maintenance for Central Texas.
           </p>
 
           <p className="font-sans mb-8 max-w-xl text-[15px] leading-relaxed text-white/55">
-            GT Site Solutions partners with contractors, home owners and
-            property managers to handle it all: interior and exterior cleaning,
-            pressure washing, window cleaning, parking lot maintenance and
-            striping. Every service backed by reliability and results.
+            GT Site Solutions works with general contractors, builders and property
+            managers across the Austin area. Coordinate post-construction
+            cleaning, pressure washing, window cleaning and parking lot
+            striping with one contractor. Residential exterior cleaning is
+            also available.
           </p>
 
           <div className="font-sans mb-8 grid grid-cols-2 gap-x-8 gap-y-2.5 text-[13px] text-white/55">
             {[
-              'Residential and commercial',
+              'Commercial and residential',
               'Premium equipment',
-              '5.0 star rating',
+              'Multi-service project quotes',
               'Free quotes',
             ].map((item) => (
               <div key={item} className="flex items-center gap-2">
