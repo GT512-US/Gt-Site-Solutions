@@ -26,9 +26,10 @@ export function Contact() {
         body: JSON.stringify(formData),
       })
       const data = await response.json()
-      if (!response.ok) throw new Error(data.error || 'Failed to send message')
+      if (!response.ok || data.success !== true) throw new Error(data.error || 'Failed to send message')
       setIsSubmitting(false)
       setIsSubmitted(true)
+      window.dispatchEvent(new Event('gt:quote-success'))
       setTimeout(() => {
         setIsSubmitted(false)
         setFormData({ name: '', email: '', phone: '', service: '', message: '' })
@@ -205,6 +206,7 @@ export function Contact() {
 
             <button
               type="submit"
+              data-analytics-quote
               disabled={isSubmitting || isSubmitted}
               className={`font-display flex w-full items-center justify-center gap-2 py-4 text-[16px] font-bold uppercase tracking-[0.06em] transition-opacity disabled:opacity-70 ${
                 isSubmitted

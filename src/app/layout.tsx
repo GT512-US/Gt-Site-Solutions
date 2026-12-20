@@ -103,6 +103,35 @@ export default function RootLayout({
               tag.async = true;
               tag.src = 'https://www.googletagmanager.com/gtag/js?id=' + measurementId;
               document.head.appendChild(tag);
+
+              // Only send fixed event names and non-personal event data.
+              function track(name) {
+                if (window.location.pathname.startsWith('/studio')) return;
+                window.gtag('event', name, { send_to: measurementId });
+              }
+              document.addEventListener('click', function (event) {
+                if (!(event.target instanceof Element)) return;
+                var target = event.target.closest('a[href], button[data-analytics-quote]');
+                if (!target) return;
+                if (target.matches('button[data-analytics-quote]')) {
+                  track('quote_button_click');
+                  return;
+                }
+                var href = target.getAttribute('href') || '';
+                if (/^tel:/i.test(href)) track('phone_click');
+                else if (/^mailto:/i.test(href)) track('email_click');
+                else {
+                  var url;
+                  try { url = new URL(href, window.location.href); } catch (_) { return; }
+                  if (url.origin === window.location.origin && url.hash === '#contact' &&
+                      /quote/i.test(target.textContent || '')) {
+                    track('quote_button_click');
+                  }
+                }
+              }, true);
+              window.addEventListener('gt:quote-success', function () {
+                track('generate_lead');
+              });
             })();
           `}
         </Script>
