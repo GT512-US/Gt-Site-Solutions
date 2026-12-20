@@ -4,31 +4,42 @@ import { Hero } from '@/components/hero'
 import { Portfolio } from '@/components/portfolio'
 import { Services } from '@/components/services'
 import { Testimonials } from '@/components/testimonials'
+import { jsonLd, site } from '@/lib/site'
 import type { Metadata } from 'next'
 
 export const metadata: Metadata = {
   title: {
-    absolute: 'Pressure Washing & Exterior Cleaning in Austin, TX | GT Site Solutions',
+    absolute: 'Commercial Cleaning & Site Services Austin | GT Site Solutions',
   },
   description:
-    'Professional exterior cleaning services in Austin, TX. Construction cleans, pressure washing, window cleaning, and more. Licensed & insured. Call (512) 748-3225 for a free quote.',
-  keywords:
-    'exterior cleaning, pressure washing, window cleaning, construction cleaning, Austin TX, commercial cleaning, residential cleaning',
+    'Austin-area post-construction cleaning, commercial pressure washing, window cleaning and parking lot striping. Request a free project quote.',
   alternates: { canonical: '/' },
   openGraph: {
-    title: 'GT Site Solutions - Professional Exterior Cleaning',
+    title: 'GT Site Solutions | Commercial Cleaning & Site Services in Austin',
     description:
-      "Transform your property with Austin's premier exterior cleaning services",
+      'Post-construction cleaning, pressure washing, window cleaning and parking lot striping for Central Texas properties.',
     url: 'https://www.gtsitesolutions.com',
     siteName: 'GT Site Solutions',
     locale: 'en_US',
     type: 'website',
+    images: [{ url: '/opengraph-image.jpg', width: 1200, height: 630 }],
   },
 }
 
 export default function Home() {
   return (
     <main className="overflow-hidden">
+      <script
+        type="application/ld+json"
+        dangerouslySetInnerHTML={jsonLd({
+          '@context': 'https://schema.org',
+          '@type': 'WebSite',
+          '@id': `${site.url}/#website`,
+          name: site.name,
+          url: site.url,
+          publisher: { '@id': `${site.url}/#business` },
+        })}
+      />
       <div className="lg:flex lg:min-h-screen lg:flex-col">
         <Hero />
         <StatsBar />

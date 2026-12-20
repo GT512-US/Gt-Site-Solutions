@@ -1,8 +1,9 @@
 import Link from 'next/link'
 import { Logo } from '@/components/logo'
+import { site } from '@/lib/site'
 
 const serviceLinks = [
-  { label: 'Construction Cleans', href: '/services/post-construction-cleaning' },
+  { label: 'Post-Construction Cleaning', href: '/services/post-construction-cleaning' },
   { label: 'Pressure Washing', href: '/services/pressure-washing' },
   { label: 'Window Cleaning', href: '/services/window-cleaning' },
   { label: 'Gutter Cleaning', href: '/services/gutter-cleaning' },
@@ -11,14 +12,7 @@ const serviceLinks = [
   { label: 'Graffiti Removal', href: '/services/graffiti-removal' },
 ]
 
-const serviceAreas = [
-  'Austin',
-  'Round Rock',
-  'Cedar Park',
-  'Pflugerville',
-  'Lakeway',
-  'Westlake Hills',
-]
+const serviceAreas = site.serviceAreas
 
 export function Footer() {
   return (
@@ -36,7 +30,7 @@ export function Footer() {
                     Site Solutions
                   </div>
                   <div className="font-sans text-[11px] text-white/40">
-                    Professional Exterior Cleaning
+                    Commercial Cleaning &amp; Site Services
                   </div>
                 </div>
               </div>

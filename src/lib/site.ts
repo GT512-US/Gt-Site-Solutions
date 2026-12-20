@@ -5,7 +5,7 @@ export const site = {
   phoneHref: 'tel:5127483225',
   phoneE164: '+1-512-748-3225',
   email: 'Ruben@gtsitesolutions.com',
-  serviceAreas: ['Austin', 'Round Rock', 'Cedar Park', 'Pflugerville', 'Lakeway', 'West Lake Hills'],
+  serviceAreas: ['Austin', 'Cedar Park', 'Leander', 'Round Rock', 'Georgetown', 'Pflugerville', 'Hutto', 'Lakeway', 'West Lake Hills'],
 }
 
 // Renders schema.org data as a JSON-LD script tag
