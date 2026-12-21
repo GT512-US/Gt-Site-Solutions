@@ -8,6 +8,9 @@ interface BeforeAfterSliderProps {
   afterImage: string | StaticImageData
   title?: string
   alt?: string
+  beforeAlt?: string
+  afterAlt?: string
+  loading?: 'eager' | 'lazy'
   className?: string
 }
 
@@ -16,6 +19,9 @@ export function BeforeAfterSlider({
   afterImage,
   title,
   alt = title ?? 'Property',
+  beforeAlt,
+  afterAlt,
+  loading = 'eager',
   className = '',
 }: BeforeAfterSliderProps) {
   const [sliderPosition, setSliderPosition] = useState(50)
@@ -79,7 +85,9 @@ export function BeforeAfterSlider({
       <div className="absolute inset-0 bg-gray-900">
         <img
           src={afterImageSrc}
-          alt={`${alt} after cleaning`}
+          alt={afterAlt ?? `${alt} after cleaning`}
+          loading={loading}
+          decoding="async"
           draggable={false}
           className="h-full w-full object-cover"
         />
@@ -92,7 +100,9 @@ export function BeforeAfterSlider({
       >
         <img
           src={beforeImageSrc}
-          alt={`${alt} before cleaning`}
+          alt={beforeAlt ?? `${alt} before cleaning`}
+          loading={loading}
+          decoding="async"
           draggable={false}
           className="h-full w-full object-cover"
         />
