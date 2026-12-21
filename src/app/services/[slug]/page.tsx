@@ -228,7 +228,7 @@ export default async function ServicePage({
                   <div className={`relative w-full ${p.composite ? 'aspect-video bg-[#0f0f0f]' : 'h-64'}`}>
                     <Image
                       src={p.afterImage}
-                      alt={`${p.title} in ${p.location}`}
+                      alt={p.imageAlt ?? `${p.title} in ${p.location}`}
                       fill
                       sizes="(min-width: 1024px) 33vw, (min-width: 768px) 50vw, 100vw"
                       className={p.composite ? 'object-contain' : 'object-cover'}
@@ -240,6 +240,7 @@ export default async function ServicePage({
                     </h3>
                     <p className="font-sans mt-1 text-[12px] text-[#999]">{p.location}</p>
                     <p className="font-sans mt-2 text-[13px] leading-relaxed text-[#666]">{p.description}</p>
+                    {p.photos && <Link href={`/#project-${p.id}`} className="font-sans mt-3 inline-block text-[13px] font-medium text-[#1d4ed8] underline">View project photos</Link>}
                   </figcaption>
                 </figure>
               ))}
@@ -316,3 +317,4 @@ export default async function ServicePage({
     </main>
   )
 }
+

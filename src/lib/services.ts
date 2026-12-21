@@ -37,7 +37,7 @@ export const services: Service[] = [
       'Construction rinse and detailed concrete cleaning',
     ],
     idealFor: ['General contractors and developers', 'Retail centers and gas stations', 'Office buildings and parking garages', 'Multifamily and property managers', 'Homeowners'],
-    projectIds: [2, 3, 7, 8, 9, 10],
+    projectIds: [16, 17, 19, 21, 8, 9],
     faqs: [
       {
         q: 'What is the difference between pressure washing and soft washing?',
@@ -78,7 +78,7 @@ export const services: Service[] = [
       'Debris removal and haul-off',
     ],
     idealFor: ['General contractors and builders', 'Commercial and retail build-outs', 'Remodels and renovations', 'Campus and multifamily housing'],
-    projectIds: [1, 4],
+    projectIds: [16, 17, 1, 4],
     faqs: [
       {
         q: 'What is the difference between a rough clean and a final clean?',
@@ -119,7 +119,7 @@ export const services: Service[] = [
       'Screens and frames',
     ],
     idealFor: ['Office buildings and storefronts', 'Multifamily and property managers', 'General contractors and new construction', 'Dealerships and homes'],
-    projectIds: [1, 5, 11],
+    projectIds: [21, 20, 1, 5, 11],
     faqs: [
       {
         q: 'Can you remove hard water stains from windows?',
@@ -160,7 +160,7 @@ export const services: Service[] = [
       'Lot sweeping and pressure washing before striping',
     ],
     idealFor: ['General contractors and new construction', 'Retail centers and office parks', 'Multifamily properties', 'Commercial property managers'],
-    projectIds: [],
+    projectIds: [16],
     faqs: [
       {
         q: 'Can you clean the lot before striping it?',
@@ -218,7 +218,7 @@ export const services: Service[] = [
     ],
     included: ['Site cleanup', 'Debris haul-off', 'Parking lot sweeping', 'Property maintenance'],
     idealFor: ['General contractors', 'Property managers', 'Commercial property owners'],
-    projectIds: [],
+    projectIds: [17],
     faqs: [
       {
         q: 'Do you haul the debris away?',
@@ -285,3 +285,4 @@ export const commonFaqs = [
 export function getService(slug: string) {
   return services.find((s) => s.slug === slug)
 }
+
