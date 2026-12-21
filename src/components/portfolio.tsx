@@ -2,7 +2,9 @@
 
 import { BeforeAfterSlider } from '@/components/before-after-slider'
 import Image from 'next/image'
-import { projects } from '@/lib/projects'
+import { projects, type Project } from '@/lib/projects'
+import { services } from '@/lib/services'
+import Link from 'next/link'
 import { useState } from 'react'
 
 const categories = [
@@ -10,6 +12,41 @@ const categories = [
   { id: 'commercial', label: 'Commercial' },
   { id: 'residential', label: 'Residential' },
 ]
+
+function ProjectDetails({ project }: { project: Project }) {
+  if (!project.photos?.length) return null
+  const related = services.filter((service) => service.projectIds.includes(project.id))
+  return (
+    <div className="mt-3">
+      <details className="group border-t border-[#d6d3cd] pt-3">
+        <summary className="font-sans cursor-pointer text-[13px] font-semibold text-[#1d4ed8]">
+          View all {project.photos.length} project photos
+        </summary>
+        <div className="mt-3 grid grid-cols-2 gap-2">
+          {project.photos.map((photo) => (
+            <figure key={photo.src}>
+              <a href={photo.src} target="_blank" rel="noopener noreferrer" aria-label={photo.alt + ' (opens full-size photo in a new tab)'}>
+                <div className="relative aspect-[4/3] bg-[#f5f3ef]">
+                  <Image src={photo.src} alt={photo.alt} fill sizes="(min-width: 1024px) 16vw, 40vw" className="object-contain" />
+                </div>
+              </a>
+              <figcaption className="font-sans mt-1 text-[11px] text-[#555]">{photo.label}</figcaption>
+            </figure>
+          ))}
+        </div>
+      </details>
+      {related.length > 0 && (
+        <div className="mt-3 flex flex-wrap gap-x-3 gap-y-2">
+          {related.map((service) => (
+            <Link key={service.slug} href={`/services/${service.slug}`} className="font-sans text-[12px] font-medium text-[#1d4ed8] underline">
+              {service.name}
+            </Link>
+          ))}
+        </div>
+      )}
+    </div>
+  )
+}
 
 export function Portfolio() {
   const [selectedCategory, setSelectedCategory] = useState('all')
@@ -119,6 +156,7 @@ export function Portfolio() {
             return (
             <div
               key={project.id}
+              id={`project-${project.id}`}
               className={`flex overflow-hidden bg-white ${spanClass} ${isWide ? 'flex-col lg:flex-row' : 'flex-col'}`}
             >
               {/* Image area — right side when wide, top otherwise */}
@@ -136,19 +174,21 @@ export function Portfolio() {
                       {project.description}
                     </p>
                     <div className="mt-2 flex flex-wrap gap-1.5">
-                      {project.services.slice(0, 3).map((s) => (
+                      {project.services.slice(0, project.photos ? 4 : 3).map((s) => (
                         <span key={s} className="font-sans bg-[#f5f3ef] px-2 py-0.5 text-[11px] font-medium text-[#666]">
                           {s}
                         </span>
                       ))}
                     </div>
+                    <ProjectDetails project={project} />
                   </div>
                   {/* Image — right on desktop, top on mobile */}
                   <div className={`relative order-first w-full flex-shrink-0 lg:order-last lg:w-1/2 ${project.composite ? 'aspect-video bg-[#0f0f0f]' : 'h-64 lg:h-auto'}`}>
                     <Image
                       src={(project.afterImage || project.beforeImage)!}
-                      alt={project.title}
+                      alt={project.imageAlt ?? `${project.title} in ${project.location}`}
                       fill
+                      sizes="(min-width: 1024px) 50vw, 100vw"
                       className={project.composite ? 'object-contain' : 'object-cover object-center'}
                     />
                   </div>
@@ -161,15 +201,16 @@ export function Portfolio() {
                       <BeforeAfterSlider
                         beforeImage={project.beforeImage}
                         afterImage={project.afterImage}
-                        alt={project.title}
+                        alt={project.imageAlt ?? `${project.title} in ${project.location}`}
                         className="h-64 w-full rounded-none"
                       />
                     ) : (
                       <div className={`relative w-full ${project.composite ? 'aspect-video bg-[#0f0f0f]' : 'h-64'}`}>
                         <Image
                           src={(project.afterImage || project.beforeImage)!}
-                          alt={project.title}
+                          alt={project.imageAlt ?? `${project.title} in ${project.location}`}
                           fill
+                          sizes="(min-width: 1024px) 33vw, (min-width: 768px) 50vw, 100vw"
                           className={project.composite ? 'object-contain' : 'object-cover object-center'}
                         />
                       </div>
@@ -182,16 +223,17 @@ export function Portfolio() {
                     <p className="font-sans text-[11px] text-[#999] lg:text-[12px]">
                       {project.location}
                     </p>
-                    <p className="font-sans line-clamp-2 hidden text-[13px] leading-relaxed text-[#666] lg:block">
+                    <p className={`font-sans text-[13px] leading-relaxed text-[#666] ${project.photos ? "" : "line-clamp-2 hidden lg:block"}`}>
                       {project.description}
                     </p>
                     <div className="mt-1 hidden flex-wrap gap-1.5 lg:flex">
-                      {project.services.slice(0, 3).map((s) => (
+                      {project.services.slice(0, project.photos ? 4 : 3).map((s) => (
                         <span key={s} className="font-sans bg-[#f5f3ef] px-2 py-0.5 text-[11px] font-medium text-[#666]">
                           {s}
                         </span>
                       ))}
                     </div>
+                    <ProjectDetails project={project} />
                   </div>
                 </>
               )}
@@ -230,3 +272,4 @@ export function Portfolio() {
     </section>
   )
 }
+
