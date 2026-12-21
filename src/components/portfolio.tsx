@@ -112,7 +112,10 @@ export function Portfolio() {
                 <BeforeAfterSlider
                   beforeImage={featuredProject.beforeImage!}
                   afterImage={featuredProject.afterImage!}
-                  alt={featuredProject.title}
+                  alt={`${featuredProject.title} in ${featuredProject.location}`}
+                  beforeAlt={featuredProject.photos?.find((photo) => photo.src === featuredProject.beforeImage)?.alt}
+                  afterAlt={featuredProject.photos?.find((photo) => photo.src === featuredProject.afterImage)?.alt}
+                  loading="lazy"
                   className="h-full w-full rounded-none"
                 />
               ) : (
@@ -201,7 +204,10 @@ export function Portfolio() {
                       <BeforeAfterSlider
                         beforeImage={project.beforeImage}
                         afterImage={project.afterImage}
-                        alt={project.imageAlt ?? `${project.title} in ${project.location}`}
+                        alt={`${project.title} in ${project.location}`}
+                        beforeAlt={project.photos?.find((photo) => photo.src === project.beforeImage)?.alt}
+                        afterAlt={project.photos?.find((photo) => photo.src === project.afterImage)?.alt}
+                        loading="lazy"
                         className="h-64 w-full rounded-none"
                       />
                     ) : (
